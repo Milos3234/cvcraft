@@ -1,0 +1,443 @@
+
+.template-page{padding-block:55px 90px}.page-head{max-width:760px}.page-head h1{margin:0;font-size:52px;line-height:1}.template-filters{display:flex;gap:8px;margin:28px 0}.template-filters button{padding:9px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel)}.template-filters button.active{color:white;background:var(--brand);border-color:var(--brand)}.template-library{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.tpl{overflow:hidden}.tpl-preview{height:340px;margin:12px;border-radius:10px;background:#fff;box-shadow:0 15px 30px rgba(31,41,55,.09)}.tpl-info{padding:0 16px 18px}.tpl-info h3{margin:7px 0}.tpl-info p{min-height:40px;color:var(--muted);font-size:13px;line-height:1.5}.tpl-info a{width:100%}.modern{background:linear-gradient(90deg,#5b6de0 30%,#fff 30%)}.executive{background:linear-gradient(#172033 22%,#fff 22%)}.ats{background:linear-gradient(#fff 21%,#dbe2eb 21% 23%,#fff 23%)}.tech{background:linear-gradient(90deg,#0f172a 28%,#f8fafc 28%)}.finance{background:linear-gradient(#173b35 19%,#fff 19%)}.medical{background:linear-gradient(90deg,#e5f7f4 30%,#fff 30%)}.graduate{background:linear-gradient(90deg,#eef0ff 34%,#fff 34%)}.creative{background:linear-gradient(135deg,#7c3aed 31%,#fff 31% 72%,#ede9fe 72%)}.legal{background:linear-gradient(#222 20%,#fff 20%)}.harvard{background:linear-gradient(#fff 24%,#8b1e2d 24% 27%,#fff 27%)}.luxury{background:linear-gradient(#171717 22%,#d4af37 22% 24%,#fff 24%)}.minimal{background:linear-gradient(90deg,#fff 72%,#eef1f4 72%)}
+@media(max-width:1000px){.template-library{grid-template-columns:repeat(3,1fr)}}@media(max-width:720px){.template-library{grid-template-columns:1fr 1fr}.page-head h1{font-size:40px}}@media(max-width:480px){.template-library{grid-template-columns:1fr}}
+
+.corporate{background:linear-gradient(#234a7d 20%,#fff 20%)}
+.professional{background:linear-gradient(90deg,#283548 30%,#fff 30%)}
+.elegant{background:linear-gradient(#f4ede4 24%,#fff 24%)}
+.designer{background:linear-gradient(135deg,#ff7a59 0 29%,#fff 29% 72%,#ffe5df 72%)}
+.startup{background:linear-gradient(90deg,#172033 28%,#fff 28%)}
+.architect{background:linear-gradient(90deg,#f0f0ed 33%,#fff 33%)}
+.academic{background:linear-gradient(#fff 22%,#335b8e 22% 25%,#fff 25%)}
+.sales{background:linear-gradient(90deg,#0f766e 30%,#fff 30%)}
+.marketing{background:linear-gradient(135deg,#ec4899 0 32%,#fff 32% 75%,#fce7f3 75%)}
+.engineering{background:linear-gradient(90deg,#263648 28%,#f8fafc 28%)}
+.consulting{background:linear-gradient(#19324d 20%,#fff 20%)}
+.healthcare{background:linear-gradient(90deg,#e6f4f1 31%,#fff 31%)}
+.hospitality{background:linear-gradient(#8c5a3c 20%,#fff8f3 20%)}
+.retail{background:linear-gradient(90deg,#7c3aed 29%,#fff 29%)}
+.logistics{background:linear-gradient(#334155 19%,#fff 19%)}
+.government{background:linear-gradient(#243447 22%,#e5b84b 22% 24%,#fff 24%)}
+.monochrome{background:linear-gradient(90deg,#111 28%,#fff 28%)}
+.editorial{background:linear-gradient(135deg,#111 0 24%,#fff 24% 74%,#dedede 74%)}
+
+
+/* Phase 4.6 — richer template-library previews */
+.tpl-preview{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #dfe4eb;
+  box-shadow:0 14px 32px rgba(31,41,55,.1);
+}
+.tpl-preview::before{
+  content:"";
+  position:absolute;
+  left:40%;
+  top:11%;
+  width:42%;
+  height:7px;
+  background:#26313e;
+  box-shadow:
+    0 16px 0 #8994a4,
+    0 48px 0 #cbd2dc,
+    0 64px 0 #d9dee5,
+    0 80px 0 #d9dee5,
+    0 122px 0 #cbd2dc,
+    0 138px 0 #d9dee5,
+    0 154px 0 #d9dee5,
+    0 196px 0 #cbd2dc,
+    0 212px 0 #d9dee5;
+}
+.tpl-preview::after{
+  content:"";
+  position:absolute;
+  left:9%;
+  top:12%;
+  width:15%;
+  height:15%;
+  border-radius:50%;
+  background:rgba(255,255,255,.85);
+  box-shadow:
+    0 62px 0 -8px rgba(255,255,255,.5),
+    0 86px 0 -8px rgba(255,255,255,.35),
+    0 110px 0 -8px rgba(255,255,255,.35),
+    0 158px 0 -8px rgba(255,255,255,.5);
+}
+.ats.tpl-preview::after,.harvard.tpl-preview::after,.legal.tpl-preview::after,
+.academic.tpl-preview::after,.consulting.tpl-preview::after,
+.logistics.tpl-preview::after,.government.tpl-preview::after{
+  left:9%;
+  right:9%;
+  top:31%;
+  width:auto;
+  height:1px;
+  border-radius:0;
+  background:#c7ced7;
+  box-shadow:0 84px 0 #c7ced7,0 168px 0 #c7ced7;
+}
+
+
+/* Phase 4.7 — template library uses true CV miniatures */
+.tpl{
+  overflow:hidden;
+}
+.library-mini-window{
+  position:relative;
+  width:calc(100% - 24px);
+  aspect-ratio:210 / 297;
+  margin:12px;
+  overflow:hidden;
+  border:1px solid #d9e0e9;
+  border-radius:10px;
+  background:#e9edf3;
+  box-shadow:0 15px 34px rgba(31,41,55,.10);
+}
+.library-mini-resume{
+  --accent:#4f46e5;
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:31% 69%;
+  width:100%;
+  height:100%;
+  color:#27303c;
+  background:#fff;
+  font-family:Inter,sans-serif;
+  font-style:normal;
+}
+.mini-resume-sidebar{
+  padding:8% 9%;
+  color:#fff;
+  background:var(--accent);
+}
+.mini-resume-main{
+  padding:9% 9%;
+}
+.mini-resume-photo{
+  display:grid;
+  place-items:center;
+  width:48%;
+  aspect-ratio:1;
+  margin:0 auto 14%;
+  border:2px solid rgba(255,255,255,.45);
+  border-radius:50%;
+  background:rgba(255,255,255,.16);
+  font-size:clamp(7px,1vw,12px);
+  font-weight:900;
+}
+.mini-resume-header{
+  display:block;
+  padding-bottom:7%;
+  border-bottom:2px solid var(--accent);
+}
+.mini-resume-header b{
+  display:block;
+  font-size:clamp(10px,1.3vw,17px);
+  line-height:1;
+}
+.mini-resume-header em{
+  display:block;
+  margin-top:4%;
+  color:var(--accent);
+  font-size:clamp(5px,.62vw,9px);
+  font-style:normal;
+  font-weight:800;
+}
+.mini-resume-section{
+  display:block;
+  margin-top:12%;
+}
+.mini-resume-section strong{
+  display:block;
+  margin-bottom:5%;
+  padding-bottom:3%;
+  border-bottom:1px solid currentColor;
+  font-size:clamp(4px,.5vw,7px);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.mini-resume-main .mini-resume-section strong{
+  color:var(--accent);
+  border-color:#d4dae3;
+}
+.main-line,.side-line{
+  display:block;
+  height:3px;
+  margin:4px 0;
+  border-radius:2px;
+  background:#d4dae3;
+}
+.side-line{
+  background:rgba(255,255,255,.48);
+}
+.wide{width:100%}
+.medium{width:72%}
+.short{width:52%}
+.skill-pill{
+  display:inline-block;
+  width:32%;
+  height:7px;
+  margin:1px;
+  border-radius:2px;
+  background:rgba(255,255,255,.23);
+}
+.mini-job{
+  display:block;
+  margin-bottom:4px;
+  font-size:clamp(4px,.48vw,7px);
+  font-weight:900;
+}
+
+/* Executive */
+.library-mini-resume.template-executive{
+  grid-template-columns:72% 28%;
+}
+.template-executive .mini-resume-sidebar{
+  grid-column:2;
+  grid-row:1;
+  color:#27303c;
+  background:#eef1f5;
+}
+.template-executive .mini-resume-main{
+  grid-column:1;
+  grid-row:1;
+  padding-top:0;
+}
+.template-executive .mini-resume-header{
+  margin:0 -10% 8%;
+  padding:9% 10%;
+  color:#fff;
+  background:#172033;
+  border:0;
+}
+.template-executive .mini-resume-header em{color:#c8d2ff}
+.template-executive .side-line{background:#aeb7c3}
+.template-executive .skill-pill{background:#cbd2dc}
+
+/* ATS */
+.library-mini-resume.template-ats{
+  display:block;
+  padding:8%;
+}
+.template-ats .mini-resume-sidebar{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5%;
+  padding:7% 0 0;
+  color:#222;
+  background:#fff;
+}
+.template-ats .mini-resume-photo{display:none}
+.template-ats .mini-resume-main{padding:0}
+.template-ats .mini-resume-header{border-color:#222}
+.template-ats .side-line{background:#adb6c1}
+.template-ats .skill-pill{background:#d6dce4}
+
+/* Individual colour/layout families */
+.template-tech{--accent:#4f7ef7}
+.template-tech .mini-resume-sidebar{background:#101827}
+.template-finance{--accent:#173b35}
+.template-finance .mini-resume-sidebar{background:#173b35}
+.template-medical{--accent:#267e75}
+.template-medical .mini-resume-sidebar{color:#28514c;background:#e5f7f4}
+.template-medical .mini-resume-photo{color:#fff;background:#267e75}
+.template-medical .side-line{background:#8fb7b2}
+.template-medical .skill-pill{background:#b8d8d4}
+.template-graduate{--accent:#4156c8}
+.template-graduate .mini-resume-sidebar{color:#303b68;background:#eef0ff}
+.template-graduate .mini-resume-photo{color:#fff;background:#697be0}
+.template-graduate .side-line{background:#aab4da}
+.template-graduate .skill-pill{background:#cbd2ec}
+.template-creative{--accent:#ef4770}
+.template-creative .mini-resume-sidebar{background:linear-gradient(160deg,#7c3aed,#ef4770)}
+.template-creative .mini-resume-photo{border-radius:22%}
+
+/* Single-column formal templates */
+.library-mini-resume.template-legal,
+.library-mini-resume.template-harvard,
+.library-mini-resume.template-academic,
+.library-mini-resume.template-consulting,
+.library-mini-resume.template-logistics,
+.library-mini-resume.template-government,
+.library-mini-resume.template-elegant{
+  display:block;
+  padding:7%;
+  font-family:Georgia,serif;
+}
+.template-legal .mini-resume-sidebar,
+.template-harvard .mini-resume-sidebar,
+.template-academic .mini-resume-sidebar,
+.template-consulting .mini-resume-sidebar,
+.template-logistics .mini-resume-sidebar,
+.template-government .mini-resume-sidebar,
+.template-elegant .mini-resume-sidebar{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5%;
+  padding:5% 0;
+  color:#222;
+  background:#fff;
+}
+.template-legal .mini-resume-photo,
+.template-harvard .mini-resume-photo,
+.template-academic .mini-resume-photo,
+.template-consulting .mini-resume-photo,
+.template-logistics .mini-resume-photo,
+.template-government .mini-resume-photo,
+.template-elegant .mini-resume-photo{display:none}
+.template-legal .mini-resume-main,
+.template-harvard .mini-resume-main,
+.template-academic .mini-resume-main,
+.template-consulting .mini-resume-main,
+.template-logistics .mini-resume-main,
+.template-government .mini-resume-main,
+.template-elegant .mini-resume-main{padding:0}
+.template-legal{--accent:#222}
+.template-legal .mini-resume-header{text-align:center;border-bottom:3px double #222}
+.template-harvard{--accent:#8b1e2d}
+.template-harvard .mini-resume-header{text-align:center}
+.template-academic{--accent:#335b8e}
+.template-academic .mini-resume-header{text-align:center}
+.template-consulting{--accent:#19324d}
+.template-consulting .mini-resume-sidebar{
+  padding:5%;
+  color:#fff;
+  background:#19324d;
+}
+.template-logistics{--accent:#334155}
+.template-logistics .mini-resume-sidebar{
+  padding:5%;
+  color:#fff;
+  background:#334155;
+}
+.template-government{--accent:#243447}
+.template-government .mini-resume-sidebar{
+  padding:5%;
+  color:#fff;
+  background:#243447;
+  border-bottom:3px solid #e5b84b;
+}
+.template-elegant{--accent:#8b6847}
+.template-elegant .mini-resume-sidebar{
+  padding:5%;
+  background:#f4ede4;
+}
+
+/* Luxury */
+.library-mini-resume.template-luxury{
+  grid-template-columns:72% 28%;
+  color:#2a251a;
+  background:#fffdf8;
+  font-family:Georgia,serif;
+}
+.template-luxury .mini-resume-sidebar{
+  grid-column:2;
+  grid-row:1;
+  color:#2a251a;
+  background:#f4efdf;
+  border-left:3px solid #d4af37;
+}
+.template-luxury .mini-resume-main{
+  grid-column:1;
+  grid-row:1;
+  padding-top:0;
+}
+.template-luxury .mini-resume-header{
+  margin:0 -10% 8%;
+  padding:9% 10%;
+  color:#fff;
+  background:#171717;
+  border-bottom:3px solid #d4af37;
+}
+.template-luxury .mini-resume-header em{color:#d4af37}
+.template-luxury .mini-resume-main strong{color:#8a6b16}
+.template-luxury .side-line{background:#a99b75}
+.template-luxury .skill-pill{background:#171717}
+
+/* Minimal */
+.library-mini-resume.template-minimal{
+  grid-template-columns:72% 28%;
+}
+.template-minimal .mini-resume-sidebar{
+  grid-column:2;
+  grid-row:1;
+  color:#222;
+  background:#f0f2f5;
+}
+.template-minimal .mini-resume-main{
+  grid-column:1;
+  grid-row:1;
+}
+.template-minimal .side-line{background:#aeb7c3}
+.template-minimal .skill-pill{background:#cbd2dc}
+
+/* Extended professional templates */
+.template-corporate{--accent:#234a7d}
+.template-corporate .mini-resume-sidebar{background:#234a7d}
+.template-professional{--accent:#3f5268}
+.template-professional .mini-resume-sidebar{background:#283548}
+.template-designer{--accent:#ef4770}
+.template-designer .mini-resume-sidebar{background:linear-gradient(180deg,#ff7a59,#ef4770)}
+.template-designer .mini-resume-photo{border-radius:20%}
+.template-startup{--accent:#5b4bea}
+.template-startup .mini-resume-sidebar{background:#172033}
+.template-startup .mini-resume-header{
+  margin:-12% -12% 8%;
+  padding:12%;
+  color:#fff;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  border:0;
+}
+.template-startup .mini-resume-header em{color:#e0e7ff}
+.template-architect{--accent:#222}
+.template-architect .mini-resume-sidebar{color:#222;background:#f0f0ed;border-right:1px solid #aaa}
+.template-architect .mini-resume-photo{color:#fff;background:#333;border-radius:0}
+.template-architect .side-line{background:#aaa}
+.template-architect .skill-pill{background:#bbb}
+.template-sales{--accent:#0f766e}
+.template-sales .mini-resume-sidebar{background:#0f766e}
+.template-marketing{--accent:#db2777}
+.template-marketing .mini-resume-sidebar{background:linear-gradient(180deg,#ec4899,#8b5cf6)}
+.template-engineering{--accent:#385a78}
+.template-engineering .mini-resume-sidebar{background:#263648}
+.template-healthcare{--accent:#25776d}
+.template-healthcare .mini-resume-sidebar{color:#23423e;background:#e6f4f1}
+.template-healthcare .mini-resume-photo{color:#fff;background:#2f8f83}
+.template-healthcare .side-line{background:#9abdb8}
+.template-healthcare .skill-pill{background:#bdd8d4}
+.template-hospitality{--accent:#8c5a3c}
+.template-hospitality .mini-resume-sidebar{background:#8c5a3c}
+.template-retail{--accent:#6d28d9}
+.template-retail .mini-resume-sidebar{background:#7c3aed}
+.template-monochrome{--accent:#111}
+.template-monochrome .mini-resume-sidebar{background:#111}
+.library-mini-resume.template-editorial{
+  grid-template-columns:72% 28%;
+  font-family:Georgia,serif;
+}
+.template-editorial .mini-resume-sidebar{
+  grid-column:2;
+  grid-row:1;
+  color:#222;
+  background:#ddd;
+}
+.template-editorial .mini-resume-main{
+  grid-column:1;
+  grid-row:1;
+  padding-top:0;
+}
+.template-editorial .mini-resume-header{
+  margin:0 -10% 8%;
+  padding:9% 10%;
+  color:#fff;
+  background:#111;
+  border:0;
+}
+.template-editorial .mini-resume-header em{color:#ddd}
+.template-editorial .side-line{background:#999}
+.template-editorial .skill-pill{background:#111}
+
+body.dark .library-mini-window{
+  border-color:#354052;
+  background:#0e141e;
+}

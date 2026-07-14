@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CVCraft Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="dashboard.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head><body class="page-enter">
+<header class="app-topbar"><a class="brand" href="index.html"><span class="brand-mark">C</span><span>CVCraft</span></a><div class="top-actions"><button class="btn ghost" id="themeToggle" data-theme-toggle>Dark mode</button><a class="btn ghost" href="cover-letter.html">New letter</a><a class="btn primary" href="builder.html?new=1">New CV</a></div></header>
+<main class="container dashboard">
+<section class="welcome"><div><p class="eyebrow">DASHBOARD</p><h1>Welcome back.</h1><p class="muted">Manage your CV, cover letters and vacancy matches in one private workspace.</p></div><a class="btn primary" href="builder.html?new=1">+ Create new CV</a></section>
+<div class="tabs dashboard-tabs">
+      <button class="tab active" data-dashboard-tab="documents">Documents</button>
+      <button class="tab" data-dashboard-tab="matches">Job matches</button>
+      <button class="tab" data-dashboard-tab="activity">Activity</button>
+    </div>
+    <section class="stats">
+  <article class="card"><span>Saved CV</span><strong id="savedStatus">1</strong><small>stored in this browser</small></article>
+  <article class="card"><span>Last ATS score</span><strong id="lastAts">—</strong><small>run a new analysis anytime</small></article>
+  <article class="card"><span>Completion</span><strong id="completion">—</strong><small>based on key sections</small></article>
+</section>
+<section class="quick-tools">
+  <a class="card" href="builder.html?new=1"><b>＋ New CV</b><span>Create another resume version</span></a>
+  <a class="card" href="cover-letter.html"><b>＋ New Cover Letter</b><span>Write a tailored application letter</span></a>
+  <a class="card" href="job-match.html"><b>◎ New Job Match</b><span>Compare your application with a vacancy</span></a>
+</section>
+<section class="dashboard-grid">
+  <div class="card recent-card"><div class="card-head"><div><p class="eyebrow">RECENT CV</p><h2 id="resumeTitle">My professional CV</h2></div><span class="status">Autosaved</span></div>
+    <div class="resume-thumb"><div class="thumb-side"></div><div class="thumb-main"><i></i><i></i><i></i></div></div>
+    <div class="resume-actions"><a class="btn primary" href="builder.html">Continue editing</a><button class="btn ghost" id="duplicateButton">Duplicate</button><button class="btn danger" id="resetButton">Reset</button></div>
+  </div>
+  <aside class="side-stack">
+    <article class="card tip-card"><p class="eyebrow">NEXT STEP</p><h3>Improve measurable impact</h3><p class="muted">Add numbers, percentages or results to at least two work experience entries.</p><a href="builder.html#experience">Open experience →</a></article>
+    <article class="card tip-card"><p class="eyebrow">TEMPLATE</p><h3>Find the right style</h3><p class="muted">Browse layouts for finance, tech, healthcare, legal and graduate roles.</p><a href="templates.html">Browse templates →</a></article>
+  </aside>
+</section>
+<section class="saved-documents card">
+      <div class="card-head"><div><p class="eyebrow">LOCAL DOCUMENTS</p><h2>Your application files</h2></div></div>
+      <div id="documentList" class="document-list"></div>
+    </section>
+</main><div class="toast" id="toast"></div><script src="shared.js"></script><script src="dashboard.js"></script></body></html>

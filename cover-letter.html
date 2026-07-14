@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CVCraft Cover Letter Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="cover-letter.css">  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-enter">
+<header class="app-topbar">
+ <a class="brand" href="dashboard.html"><span class="brand-mark">C</span><span>CVCraft</span></a>
+ <div><strong>Cover Letter Builder</strong><div class="muted tiny">Saved locally</div></div>
+ <div class="top-actions"><button class="btn ghost" id="themeToggle" data-theme-toggle>Dark mode</button><button class="btn ghost" id="saveLetter">Save</button><button class="btn primary" id="exportLetter">Export PDF</button></div>
+</header>
+<main class="letter-shell">
+ <section class="letter-editor">
+  <div class="editor-head"><div><p class="eyebrow">CVCRAFT TOOL</p><h1>Tailor your cover letter</h1></div><span class="badge basic">INCLUDED</span></div>
+  <div class="grid2">
+    <label>Your full name<input id="fullName" value="Alex Morgan"></label>
+    <label>Your email<input id="senderEmail" value="alex@email.com"></label>
+    <label>Target role<input id="targetRole" value="Product Designer"></label>
+    <label>Company<input id="company" value="Bright Labs"></label>
+    <label>Hiring manager<input id="manager" placeholder="Hiring Manager"></label>
+    <label>Date<input id="letterDate" type="date"></label>
+  </div>
+  <label>Why this role?<textarea id="motivation" rows="4">I am excited by the opportunity to contribute to a product-focused team that values clarity, collaboration and thoughtful user experiences.</textarea></label>
+  <label>Relevant experience<textarea id="experienceText" rows="4">I have led design projects from research to delivery, worked closely with engineering and product teams, and improved onboarding completion by 28%.</textarea></label>
+  <label>Closing message<textarea id="closingText" rows="3">I would welcome the opportunity to discuss how my experience and approach could support your team.</textarea></label>
+  <div class="letter-actions"><button class="btn soft" id="generateLetter">Generate letter</button><button class="btn ghost" id="makeFormal">More formal</button><button class="btn ghost" id="makeConcise">More concise</button></div>
+  <label>Letter text<textarea id="letterBody" rows="18"></textarea></label>
+ </section>
+ <section class="letter-preview-wrap">
+   <div class="preview-toolbar"><span>Live preview</span><div><button id="zoomOut">−</button><span id="zoomLabel">90%</span><button id="zoomIn">+</button></div></div>
+   <div class="letter-stage"><article id="letterPreview" class="letter-paper">
+      <header><h1 id="pName">Alex Morgan</h1><p id="pEmail">alex@email.com</p></header>
+      <div class="letter-meta"><p id="pDate"></p><p><strong id="pCompany">Bright Labs</strong><br><span id="pManager">Hiring Manager</span></p></div>
+      <p id="pGreeting">Dear Hiring Manager,</p>
+      <div id="pBody"></div>
+      <p>Sincerely,</p><p><strong id="pSignature">Alex Morgan</strong></p>
+   </article></div>
+ </section>
+</main>
+<div class="modal-backdrop" id="modalBackdrop" hidden></div>
+<div class="modal" id="paymentModal"><button class="modal-close" data-close>×</button><p class="eyebrow">CVCRAFT</p><h2>CVCraft export will cost €3.99</h2><p class="muted">Stripe is not connected yet. During development you can unlock the export below.</p><button class="btn primary full" id="demoExport">Unlock demo export</button></div>
+<div class="export-loading" id="letterExportLoading" hidden><div class="export-loading-card"><div class="spinner"></div><strong>Preparing your letter</strong><p class="muted">Optimising the A4 layout…</p></div></div><div class="toast" id="toast"></div><script src="shared.js"></script><script src="cover-letter.js"></script>
+</body></html>

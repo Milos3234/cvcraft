@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CVCraft Job Match</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="job-match.css">  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head><body class="page-enter">
+<header class="app-topbar"><a class="brand" href="dashboard.html"><span class="brand-mark">C</span><span>CVCraft</span></a><div><strong>Job Match</strong><div class="muted tiny">Local vacancy analysis</div></div><div class="top-actions"><button class="btn ghost" id="themeToggle" data-theme-toggle>Dark mode</button><button class="btn primary" id="saveMatch">Save match</button></div></header>
+<main class="match-page container">
+<section class="match-intro"><div><p class="eyebrow">CVCRAFT TOOL</p><h1>See how well your CV matches a vacancy.</h1><p class="muted">Paste the vacancy below. CVCraft compares keywords, skills and role language with your locally saved CV.</p></div><span class="badge basic">INCLUDED</span></section>
+<div class="match-grid">
+<section class="card match-input">
+ <div class="grid2"><label>Role<input id="matchRole" placeholder="Product Designer"></label><label>Company<input id="matchCompany" placeholder="Bright Labs"></label></div>
+ <label>Vacancy text<textarea id="vacancyText" rows="20" placeholder="Paste the full job description here..."></textarea></label>
+ <button class="btn primary full" id="analyseButton">Analyse job match</button>
+ <p class="muted note">This is a local keyword analysis, not a hiring guarantee.</p>
+</section>
+<section class="card match-results">
+ <div class="score-hero"><div class="match-ring"><strong id="matchScore">0</strong><span>%</span></div><div><p class="eyebrow">MATCH SCORE</p><h2 id="matchHeadline">Paste a vacancy to begin</h2></div></div>
+ <div class="result-block"><h3>Matched keywords</h3><div id="matchedKeywords" class="keyword-list"></div></div>
+ <div class="result-block"><h3>Missing keywords</h3><div id="missingKeywords" class="keyword-list missing"></div></div>
+ <div class="result-block"><h3>Suggested improvements</h3><div id="matchAdvice" class="advice-list"></div></div>
+</section>
+</div>
+</main><div class="toast" id="toast"></div><script src="shared.js"></script><script src="job-match.js"></script></body></html>

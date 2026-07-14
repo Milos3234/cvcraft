@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CVCraft Builder — Phase 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="builder.css">  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head><body class="page-enter">
+<header class="app-topbar">
+  <a class="brand" href="dashboard.html"><span class="brand-mark">C</span><span>CVCraft</span></a>
+  <div class="builder-title"><input id="documentTitle" value="My professional CV"><span id="saveStatus">Saved locally</span></div>
+  <div class="top-actions">
+    <button class="btn ghost hide-mobile" id="undoButton">Undo</button><button class="btn ghost hide-mobile" id="redoButton">Redo</button>
+    <button class="btn ghost hide-mobile" id="themeToggle" data-theme-toggle>Dark mode</button><button class="btn ghost" id="atsButton">ATS report</button><button class="btn primary" id="exportButton">Export PDF</button>
+  </div>
+</header>
+<div class="builder-shell">
+<aside class="toolrail">
+  <button class="active" data-tool="content"><b>✎</b><span>Content</span></button>
+  <button data-tool="sections"><b>＋</b><span>Sections</span></button>
+  <button data-tool="design"><b>◫</b><span>Design</span></button>
+  <button data-tool="templates"><b>▦</b><span>Templates</span></button>
+  <button data-tool="settings"><b>⚙</b><span>Settings</span></button>
+</aside>
+
+<section class="control-panel">
+  <div class="tool-view active" data-view="content">
+    <div class="panel-head"><div><p class="eyebrow">CONTENT</p><h2>Build your CV</h2></div><select id="languageSelect"><option value="en">English</option><option value="nl">Dutch</option><option value="de">German</option><option value="fr">French</option><option value="es">Spanish</option><option value="it">Italian</option></select></div>
+    <div class="accordion open"><button class="accordion-head"><span>Personal details</span><b>−</b></button><div class="accordion-body">
+      <div class="grid2"><label>First name<input id="firstName"></label><label>Last name<input id="lastName"></label><label>Job title<input id="jobTitle"></label><label>Email<input id="email" type="email"></label><label>Phone<input id="phone"></label><label>Location<input id="location"></label><label>LinkedIn<input id="linkedin"></label><label>Website<input id="website"></label></div>
+      <div class="photo-actions"><div id="photoPreview" class="photo-preview">AM</div><label class="btn soft file-label">Upload photo<input id="photoInput" type="file" accept="image/*"></label><button class="btn ghost" id="removePhoto">Remove</button></div>
+    </div></div>
+
+    <div class="accordion"><button class="accordion-head"><span>Professional summary</span><b>+</b></button><div class="accordion-body">
+      <textarea id="summaryText" rows="7"></textarea><div class="smart-actions"><button class="btn soft" id="generateSummary">Generate summary</button><button class="btn ghost" id="shortenSummary">Make concise</button></div>
+    </div></div>
+
+    <div class="accordion"><button class="accordion-head"><span>Work experience</span><b>+</b></button><div class="accordion-body">
+      <button class="btn primary full" id="addExperience">+ Add experience</button><div id="experienceList" class="item-list"></div>
+    </div></div>
+
+    <div class="accordion"><button class="accordion-head"><span>Education</span><b>+</b></button><div class="accordion-body">
+      <button class="btn primary full" id="addEducation">+ Add education</button><div id="educationList" class="item-list"></div>
+    </div></div>
+
+    <div class="accordion"><button class="accordion-head"><span>Skills & languages</span><b>+</b></button><div class="accordion-body">
+      <label>Skills<input id="skillInput" placeholder="Type a skill and press Enter"></label><div id="skillChips" class="chips"></div><div id="suggestedSkills" class="suggestions"></div>
+      <button class="btn primary full" id="addLanguage">+ Add language</button><div id="languageList" class="item-list"></div>
+    </div></div>
+
+    <div class="accordion"><button class="accordion-head"><span>Additional sections</span><b>+</b></button><div class="accordion-body">
+      <div id="additionalSections"></div>
+    </div></div>
+  </div>
+
+  <div class="tool-view" data-view="sections"><div class="panel-head"><div><p class="eyebrow">SECTIONS</p><h2>Add more content</h2></div></div>
+    <div class="section-buttons">
+      <button data-add-section="projects">Projects<span>Show relevant work and outcomes</span></button>
+      <button data-add-section="certifications">Certifications<span>Add courses and credentials</span></button>
+      <button data-add-section="awards">Awards<span>Highlight recognition</span></button>
+      <button data-add-section="interests">Interests<span>Add personality and interests</span></button>
+      <button data-add-section="references">References<span>Include professional references</span></button>
+      <button data-add-section="portfolio">Portfolio links<span>Show websites and work samples</span></button>
+    </div>
+    <h3>Resume order</h3><div id="sectionOrder" class="order-list"></div>
+  </div>
+
+  <div class="tool-view" data-view="design"><div class="panel-head"><div><p class="eyebrow">DESIGN</p><h2>Personalise your CV</h2></div></div>
+    <label>Accent colour<input id="accentColor" type="color" value="#4f46e5"></label>
+    <label>Font<select id="fontSelect"><option>Inter</option><option>Manrope</option><option>Libre Baskerville</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Times New Roman</option></select></label>
+    <label>Font size<input id="fontSize" type="range" min="9" max="13" value="11"><span id="fontSizeLabel">11 pt</span></label>
+    <label>Line spacing<input id="lineSpacing" type="range" min="1.3" max="1.9" step=".1" value="1.6"><span id="lineSpacingLabel">1.6</span></label>
+    <label>Page margins<input id="pageMargins" type="range" min="28" max="65" value="42"><span id="marginLabel">42 px</span></label>
+  </div>
+
+  <div class="tool-view" data-view="templates"><div class="panel-head"><div><p class="eyebrow">TEMPLATES</p><h2>Choose a layout</h2></div></div><div id="templateChooser" class="template-chooser"></div></div>
+
+  <div class="tool-view" data-view="settings"><div class="panel-head"><div><p class="eyebrow">SETTINGS</p><h2>Document tools</h2></div></div>
+    <button class="btn ghost full" id="saveButton">Save now</button><button class="btn ghost full" id="loadButton">Load saved CV</button><button class="btn ghost full" id="exportData">Export CV data</button><label class="btn ghost full file-label">Import CV data<input id="importData" type="file" accept=".json"></label><button class="btn danger full" id="clearButton">Clear all data</button>
+    <a class="btn soft full" href="cover-letter.html">Open Cover Letter Builder</a><a class="btn soft full" href="job-match.html">Open Job Match</a><div class="completion-card">
+      <div class="completion-head"><span>CV completion</span><strong id="completionPercent">0%</strong></div>
+      <div class="completion-track"><i id="completionBar"></i></div>
+      <p class="muted" id="completionHint">Complete the key sections to improve your CV.</p>
+    </div>
+    <div class="privacy-box"><b>Privacy first</b><p>Your data remains in your browser unless you export it.</p></div>
+  </div>
+</section>
+
+<section class="preview-area">
+  <div class="preview-toolbar"><div><span class="live-dot"></span>Live preview</div><div><button id="zoomOut">−</button><span id="zoomLabel">90%</span><button id="zoomIn">+</button></div></div>
+  <div class="resume-stage"><article id="resumePreview" class="resume template-modern">
+    <aside class="resume-sidebar"><div id="resumePhoto" class="resume-photo">AM</div><div id="sidebarSections"></div></aside>
+    <main class="resume-main"><header class="resume-header"><h1 id="previewName">Alex Morgan</h1><h2 id="previewRole">Product Designer</h2></header><div id="mainSections"></div></main>
+  </article></div>
+</section>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden></div>
+<div class="modal" id="atsModal"><button class="modal-close" data-close>×</button><p class="eyebrow">ATS PROFESSIONAL</p><h2>CV performance report</h2><div class="ats-summary"><div class="score-circle"><strong id="atsScore">0</strong><span>/100</span></div><div><h3 id="atsHeadline">Analysis ready</h3><p class="muted">Use the categories below to improve your CV.</p></div></div><div id="atsMetrics" class="ats-metrics"></div><div id="atsRecommendations" class="ats-recommendations"></div></div>
+<div class="modal" id="writingModal"><button class="modal-close" data-close>×</button><p class="eyebrow">SMART WRITING</p><h2>Choose a stronger version</h2><div id="writingSuggestions" class="writing-options"></div></div>
+<div class="modal" id="paymentModal"><button class="modal-close" data-close>×</button><p class="eyebrow">CVCRAFT BASIC</p><h2>PDF export will cost €3.99</h2><p class="muted">Stripe is not connected yet. During development you can unlock the demo export.</p><button class="btn primary full" id="demoExport">Unlock demo PDF export</button></div>
+<div class="onboarding" id="onboarding" hidden>
+      <div class="onboarding-card">
+        <p class="eyebrow">WELCOME TO CVCRAFT</p>
+        <h2>Build your professional CV in three steps.</h2>
+        <div class="onboarding-steps">
+          <div class="onboarding-step"><b>1</b><div><strong>Add your information</strong><p class="muted">Complete your personal details, experience, education and skills.</p></div></div>
+          <div class="onboarding-step"><b>2</b><div><strong>Choose your design</strong><p class="muted">Select a template and customise colours, typography and spacing.</p></div></div>
+          <div class="onboarding-step"><b>3</b><div><strong>Review and export</strong><p class="muted">Run the ATS report, fix warnings and export a polished A4 PDF.</p></div></div>
+        </div>
+        <button class="btn primary full" id="startOnboarding">Start building</button>
+      </div>
+    </div>
+    <div class="export-loading" id="exportLoading" hidden>
+      <div class="export-loading-card"><div class="spinner"></div><strong>Preparing your PDF</strong><p class="muted">Checking layout and page spacing…</p></div>
+    </div>
+    <div class="toast" id="toast"></div>
+<script src="shared.js"></script><script src="builder.js"></script></body></html>
